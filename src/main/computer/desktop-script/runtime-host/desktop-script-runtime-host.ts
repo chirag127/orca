@@ -14,6 +14,8 @@ import {
 import { RuntimeClientError } from '../../runtime-client-error'
 import {
   isExecutionPolicyBlocked,
+  isWindowsSecurityBlocked,
+  windowsSecurityBlockedError,
   windowsPowerShellRuntimeArgs
 } from './windows-powershell-execution-policy'
 
@@ -242,6 +244,10 @@ export class DesktopScriptRuntimeHost {
     const started = this.childReady || this.childAnswered
     this.channel = null
     this.availability.recordFailure()
+    if (isWindowsSecurityBlocked(detail)) {
+      this.rejectPending(windowsSecurityBlockedError(detail))
+      return
+    }
     if (!started && this.availability.atPreferredPolicy && isExecutionPolicyBlocked(detail)) {
       this.availability.requestPolicyRetry()
       // Preserve one-shot fallback, including its policy retry, when host attempts run out.

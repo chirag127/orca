@@ -75,6 +75,12 @@ export function computerUseErrorRecoveryData(
         'Use a semantic alternative such as `set-value` or `click`, or install the missing desktop dependency if the error names one.'
       )
     case 'permission_denied':
+      if (message?.startsWith('windows_security_blocked:')) {
+        return recoverWith(
+          'Stop retrying the helper. Review the detection in Windows Security Protection History or your managed security console with your security administrator.',
+          'Verify the Orca release source and helper integrity, and obtain a reviewed release before retrying. Do not disable protection, add exclusions, or bypass the block.'
+        )
+      }
       if (message?.includes('target_elevated')) {
         return recoverWith(
           'Do not retry: Windows blocks input from a non-administrator Orca to an app running as administrator.',

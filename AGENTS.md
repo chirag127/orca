@@ -26,6 +26,14 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 - Screenshot presentational components without Electron: `pnpm fixtures:shot <id>` ([fixtures](docs/agents-md-refs/component-fixtures.md)).
 - Screenshots/GIFs: dev build with seeded data, fixtures or mockups only; never real data.
 
+# Computer Use
+
+- Read [the capability inventory and platform limits](docs/agents-md-refs/computer-use-capabilities.md) and the version-matched `orca skills get computer-use` guide before controlling native apps. Start with `orca computer capabilities --json`; source support is not proof the installed provider works.
+- Core commands cover app launch/discovery, window discovery, accessibility trees, clicks, secondary actions, scroll, drag, typing, keys/hotkeys, paste, direct values, waits, and window screenshots. Support depends on the host and control; native window resizing is not implemented.
+- Prefer CLI/API operations; use computer use only for GUI-only work. Keep background-first behavior. Never add `--restore-window` or `--activate` without explicit foreground consent. Validate Orca itself through hidden CDP, not computer use.
+- Team policy and RPC desktop-control grants apply. Installing/uninstalling the skill is not a runtime enable/disable boundary. Paste uses the system clipboard; prefer direct element text/value operations where possible.
+- Treat antivirus/application-control denial as a hard stop. Do not disable protection, add exclusions, change policy, or disguise/repackage a blocked helper to get it running. Follow the diagnostic guidance in the inventory.
+
 # Code Style
 
 ## Avoid Comments

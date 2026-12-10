@@ -12,6 +12,7 @@ import { resolveDesktopBunAotRuntimePath } from '../../../shared/runtime/desktop
 import { buildOrcaInternalChildArgs } from '../../../shared/runtime/orcad-internal-child'
 import { getAppEnvironment, hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { RuntimeClientError } from '../runtime-client-error'
+import { assertHostAllowsComputerUse } from '../settings/computer-use-settings'
 import { COMPUTER_SIDECAR_DEV_BUILD_ENV } from './computer-sidecar-dev-build-env'
 import { isComputerSidecarDiagnostic, logComputerDiagnostic } from './computer-sidecar-diagnostics'
 
@@ -71,7 +72,8 @@ export class ComputerSidecarProcess {
   call(method: ComputerSidecarMethod, params: unknown): Promise<unknown> {
     this.clearIdleTimer()
     const generation = this.queueGeneration
-    const run = () => {
+    const run = async () => {
+      await assertHostAllowsComputerUse()
       if (generation !== this.queueGeneration) {
         throw new RuntimeClientError(
           'accessibility_error',

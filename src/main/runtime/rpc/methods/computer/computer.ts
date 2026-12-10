@@ -6,7 +6,8 @@ import {
   callComputerSidecarListWindows,
   callComputerSidecarSnapshot
 } from '../../../../computer/sidecar-transport/sidecar-client'
-import { assertTeamAllowsComputerUse } from '../../../../computer/computer-team-policy'
+import { computerUseSettingsStore } from '../../../../computer/settings/computer-use-settings'
+import { RuntimeClientError } from '../../../../computer/runtime-client-error'
 import { defineMethod } from '../../core'
 import {
   Click,
@@ -26,10 +27,34 @@ import {
 } from '../../../../../shared/rpc-contract/computer/computer-schemas-params'
 import {
   ComputerCapabilitiesParams,
-  ComputerPermissionsStatusParams
+  ComputerPermissionsStatusParams,
+  ComputerSettingsParams,
+  ComputerSetEnabledParams
 } from '../../../../../shared/rpc-contract/computer/computer-params'
 
 export const COMPUTER_METHODS = [
+  defineMethod({
+    name: 'computer.getSettings',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: ComputerSettingsParams,
+    handler: () => computerUseSettingsStore().read()
+  }),
+  defineMethod({
+    name: 'computer.setEnabled',
+    permission: 'settings-write',
+    share: 'not-shared',
+    params: ComputerSetEnabledParams,
+    handler: (params, ctx) => {
+      if (ctx.callerScope && ctx.callerScope.kind !== 'owner') {
+        throw new RuntimeClientError(
+          'permission_denied',
+          'Only the host owner can change Computer Use enablement.'
+        )
+      }
+      return computerUseSettingsStore().setEnabled(params.enabled)
+    }
+  }),
   defineMethod({
     name: 'computer.capabilities',
     permission: 'workspace',
@@ -54,7 +79,6 @@ export const COMPUTER_METHODS = [
     share: 'not-shared',
     params: ComputerPermissions,
     handler: async (params) => {
-      assertTeamAllowsComputerUse()
       const { openComputerUsePermissions } =
         await import('../../../../computer/macos-permissions/macos-computer-use-permissions')
       return openComputerUsePermissions(params.id, { skipGranted: params.skipGranted === true })

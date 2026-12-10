@@ -10,6 +10,8 @@ export const COMPUTER_ERROR_CODES = {
   provider_incompatible: 'provider_incompatible',
   unsupported_capability: 'unsupported_capability',
   permission_denied: 'permission_denied',
+  computer_use_disabled: 'computer_use_disabled',
+  computer_use_settings_error: 'computer_use_settings_error',
   screen_locked: 'screen_locked',
   element_not_found: 'element_not_found',
   element_not_clickable: 'element_not_clickable',

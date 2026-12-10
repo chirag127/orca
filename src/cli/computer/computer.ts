@@ -15,6 +15,7 @@ import {
 } from '../arguments/flags'
 import { queryComputerTreeText } from './computer-tree-query'
 import { runComputerWait } from './computer-wait-command'
+import { COMPUTER_SETTINGS_HANDLERS } from './computer-settings-command'
 import { RuntimeClientError } from '../runtime/connection/types'
 import {
   formatComputerAction,
@@ -41,6 +42,7 @@ import {
 import { computerTypeTextTargetUnsupportedMessage } from '../../shared/computer/computer-use-type-text-target'
 
 export const COMPUTER_HANDLERS: Record<string, CommandHandler> = {
+  ...COMPUTER_SETTINGS_HANDLERS,
   'computer capabilities': async ({ client, json }) => {
     const result = await client.call<ComputerProviderCapabilities>('computer.capabilities', {})
     printResult(result, json, formatComputerCapabilities)

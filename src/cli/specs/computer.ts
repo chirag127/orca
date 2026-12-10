@@ -20,6 +20,26 @@ const COMPUTER_ACTION_FLAGS = [...COMPUTER_OBSERVE_FLAGS, 'full-tree']
 
 export const COMPUTER_COMMAND_SPECS: CommandSpec[] = [
   {
+    path: ['computer', 'settings'],
+    summary: 'Read host-wide computer-use enablement without starting the provider',
+    usage: 'orca computer settings [--json]',
+    allowedFlags: [...GLOBAL_FLAGS]
+  },
+  {
+    path: ['computer', 'enable'],
+    summary: 'Enable computer use on this host (owner only)',
+    usage: 'orca computer enable [--json]',
+    allowedFlags: [...GLOBAL_FLAGS],
+    notes: ['Does not override team policy, OS permissions, or paired-client desktop grants.']
+  },
+  {
+    path: ['computer', 'disable'],
+    summary: 'Disable computer use across this host’s profiles (owner only)',
+    usage: 'orca computer disable [--json]',
+    allowedFlags: [...GLOBAL_FLAGS],
+    notes: ['Persists outside profile settings. Separate runtime data roots remain independent.']
+  },
+  {
     path: ['computer', 'capabilities'],
     summary: 'Show computer-use provider capabilities',
     usage: 'orca computer capabilities [--json]',

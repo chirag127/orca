@@ -424,7 +424,9 @@ import {
 } from './clipboard/clipboard-params'
 import {
   ComputerCapabilitiesParams,
-  ComputerPermissionsStatusParams
+  ComputerPermissionsStatusParams,
+  ComputerSetEnabledParams,
+  ComputerSettingsParams
 } from './computer/computer-params'
 import {
   Click,
@@ -1716,6 +1718,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'computer.click': Click,
   'computer.drag': DragOfComputerSchemasParams,
   'computer.getAppState': ComputerObserveTarget,
+  'computer.getSettings': ComputerSettingsParams,
   'computer.hotkey': Hotkey,
   'computer.launchApp': LaunchApp,
   'computer.listApps': ListApps,
@@ -1726,6 +1729,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'computer.permissionsStatus': ComputerPermissionsStatusParams,
   'computer.pressKey': PressKey,
   'computer.scroll': ScrollOfComputerSchemasParams,
+  'computer.setEnabled': ComputerSetEnabledParams,
   'computer.setValue': SetValue,
   'computer.typeText': TypeText,
   'connector.act': ConnectorAct,

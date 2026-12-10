@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { runProcess } from '@orca/process-host'
-import { assertTeamAllowsComputerUse } from '../computer-team-policy'
+import { assertHostAllowsComputerUse } from '../settings/computer-use-settings'
 import { RuntimeClientError } from '../runtime-client-error'
 import {
   COMPUTER_ERROR_CODES,
@@ -133,13 +133,13 @@ async function launchSetupHelper(
   if (isHostShuttingDown()) {
     return 'cancelled'
   }
-  assertTeamAllowsComputerUse()
+  await assertHostAllowsComputerUse()
   // Kill and relaunch so a repeated click always brings the helper back to the front.
   await closeExistingPermissionHelpers()
+  await assertHostAllowsComputerUse()
   if (generation !== setupGeneration || isHostShuttingDown()) {
     return 'cancelled'
   }
-  assertTeamAllowsComputerUse()
   const helper = spawn(
     '/usr/bin/open',
     ['-n', request.helperAppPath, '--args', ...request.helperArgs],
@@ -162,7 +162,7 @@ async function openComputerUsePermissionsAsync(
   seq: number,
   generation: number
 ): Promise<ComputerUsePermissionSetupResult> {
-  assertTeamAllowsComputerUse()
+  await assertHostAllowsComputerUse()
   if (process.platform !== 'darwin') {
     return {
       platform: process.platform,
@@ -186,9 +186,9 @@ async function openComputerUsePermissionsAsync(
   while (resetInProgress) {
     await resetInProgress.catch(() => {})
   }
-  assertTeamAllowsComputerUse()
+  await assertHostAllowsComputerUse()
   const status = await computerUsePermissionStatusGate.peek()
-  assertTeamAllowsComputerUse()
+  await assertHostAllowsComputerUse()
   if (status.helperUnavailableReason) {
     throw new RuntimeClientError('accessibility_error', status.helperUnavailableReason)
   }
